@@ -1,9 +1,18 @@
-# Bolo Order (R0 prototype)
+# Bolo Order (Phase 1 prototype)
 
 Voice-first ordering for distributors, built from `../docs/Bolo-Order-PRD.md`.
 A simulated WhatsApp chat (left) and the Order Desk (right) on one page.
 
-## Run
+## Run with Docker (one command)
+
+```bash
+docker compose up --build
+# open http://localhost:3000
+```
+
+No keys or `.env` file are needed: the app starts and shows its main screen. To enable real speech services, copy `.env.example` to `.env` and set `SARVAM_API_KEY` (and optionally `WISPR_API_KEY`); without them a "key not set" fallback uses the browser's own speech.
+
+## Run locally
 
 ```bash
 npm install
