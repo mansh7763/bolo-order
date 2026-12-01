@@ -3,7 +3,8 @@ import path from "node:path";
 import type { DB } from "./types";
 import { makeSeedDb } from "./seed";
 
-const DATA_DIR = process.env.BOLO_DATA_DIR || path.join(process.cwd(), "data");
+// Vercel functions have a read-only filesystem except /tmp (ephemeral, per instance).
+const DATA_DIR = process.env.BOLO_DATA_DIR || (process.env.VERCEL ? "/tmp/bolo-data" : path.join(process.cwd(), "data"));
 const DB_FILE = path.join(DATA_DIR, "db.json");
 export const AUDIO_DIR = path.join(DATA_DIR, "audio");
 
