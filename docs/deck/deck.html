@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bolo Order: pitch deck</title>
+<style>
+@page { size: 1920px 1080px; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #111; color: #fff }
+.slide { width: 1920px; height: 1080px; padding: 90px 120px; background: #14110f; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column }
+.slide:last-child { page-break-after: auto }
+.bar { position: absolute; left: 0; top: 0; width: 18px; height: 100%; background: #ff9933 }
+.kicker { font-size: 28px; letter-spacing: 6px; text-transform: uppercase; color: #ff9933; margin-bottom: 22px; font-weight: 600 }
+h1 { font-size: 120px; line-height: 1.02; font-weight: 800 }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 800; margin-bottom: 40px }
+.sub { font-size: 44px; color: #d8cfc6; margin-top: 34px; line-height: 1.35; max-width: 1500px }
+ul { list-style: none; display: flex; flex-direction: column; gap: 20px }
+li { font-size: 34px; line-height: 1.35; color: #ece6df; padding-left: 40px; position: relative }
+li::before { content: ""; position: absolute; left: 0; top: 16px; width: 16px; height: 16px; background: #ff9933; border-radius: 50% }
+li b { color: #ffc27a; font-weight: 700 }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; flex: 1 }
+.card { background: #1f1a16; border: 2px solid #3a3029; border-radius: 22px; padding: 36px 42px }
+.card h3 { font-size: 38px; color: #ff9933; margin-bottom: 18px }
+.card li { font-size: 30px }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 6px 0 34px }
+.stat { background: #1f1a16; border: 2px solid #3a3029; border-radius: 22px; padding: 30px 28px }
+.stat .n { font-size: 66px; font-weight: 800; color: #ff9933 }
+.stat .l { font-size: 27px; color: #d8cfc6; margin-top: 8px; line-height: 1.3 }
+.foot { position: absolute; bottom: 44px; left: 120px; right: 120px; display: flex; justify-content: space-between; font-size: 24px; color: #8d8379 }
+.note { font-size: 27px; color: #a89d92; margin-top: 26px }
+table { border-collapse: collapse; width: 100%; font-size: 28px }
+th, td { text-align: left; padding: 15px 22px; border-bottom: 2px solid #3a3029; vertical-align: top }
+th { color: #ff9933; font-size: 25px; letter-spacing: 2px; text-transform: uppercase }
+td:first-child { color: #ffc27a; font-weight: 700; white-space: nowrap }
+</style></head><body>
+
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">India Runs on Voice · Scaler x Wispr Flow</div>
+  <h1 style="margin-top:130px">Bolo Order</h1>
+  <p class="sub">Voice notes in. Confirmed orders and invoices out.<br>Voice-first ordering for India's FMCG and pharma distributors.</p>
+  <p class="note" style="margin-top:70px">Prototype · Hindi, Marathi, Tamil · Speech by Sarvam and Wispr Flow<br>github.com/mansh7763/bolo-order · bolo-order.vercel.app</p>
+</section>
+
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">1 · Problem and solution</div>
+  <h2>Orders arrive as voice notes. Someone has to type every one.</h2>
+  <div class="cols">
+    <div class="card"><h3>The problem</h3><ul>
+      <li><b>Who:</b> distributors and their order-desk clerks, each serving about 300 shops (assumption, to validate in the pilot)</li>
+      <li>Shopkeepers send WhatsApp voice notes or call a salesman: "do peti chhota Thums Up, ek laal packet"</li>
+      <li>A clerk replays each note, decodes nicknames, and retypes it into Tally, Marg or Busy</li>
+      <li>Mistakes surface only at delivery as returns, credit notes and disputes</li>
+    </ul></div>
+    <div class="card"><h3>Our solution</h3><ul>
+      <li>The shopkeeper speaks in Hindi, Marathi or Tamil</li>
+      <li>We transcribe it and match items to the distributor's catalogue and the shop's own nicknames</li>
+      <li>If unsure, one short spoken question. Then a read-back, and the shopkeeper confirms by voice</li>
+      <li>The clerk gets a verified order with transcript, raw audio and flags, and exports the invoice</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">2 · Who it is for</div>
+  <h2>The distributor pays. The shopkeeper just talks.</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">1.3 crore</div><div class="l">kirana stores (Invest India)</div></div>
+    <div class="stat"><div class="n">12.4 lakh</div><div class="l">licensed chemists (AIOCD)</div></div>
+    <div class="stat"><div class="n">4 lakh+</div><div class="l">FMCG distributors (federation's own claim)</div></div>
+    <div class="stat"><div class="n">60,000</div><div class="l">pharma stockists (older estimate)</div></div>
+  </div>
+  <ul>
+    <li><b>Buyer:</b> the distributor, as a monthly subscription. <b>Daily users:</b> shopkeepers (speak) and clerks (approve)</li>
+    <li><b>Beachhead:</b> Hindi-belt FMCG and pharma distributors with 100+ shops, starting in Indore</li>
+    <li><b>Why us:</b> generic WhatsApp bots do not match shop nicknames, read back by voice, or hand over billing-ready orders</li>
+  </ul>
+  <p class="note">Counts are approximate public figures. How many orders arrive by voice is a hypothesis the pilot must confirm.</p>
+</section>
+
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">3 · What it depends on</div>
+  <h2>Voice tools and AI models, and what happens if they fail</h2>
+  <table>
+    <tr><th>Dependency</th><th>Used for</th><th>If it gets costly or stops</th></tr>
+    <tr><td>Sarvam Saarika + Bulbul</td><td>Speech-to-text for Indian languages and code-mixed speech, and spoken replies. Verified working.</td><td>STT falls back to Wispr Flow, then to the browser's speech recognition, then typed input</td></tr>
+    <tr><td>Wispr Flow</td><td>Dictation into the order box today. The Wispr transcription API is wired in code for Hindi and Hinglish, behind a key.</td><td>Sarvam takes over automatically. Marathi and Tamil already go to Sarvam first.</td></tr>
+    <tr><td>Order understanding</td><td>Deterministic matching code, not an LLM: no per-order model cost, every decision testable (60 automated checks)</td><td>Nothing external to lose. An LLM can be added behind the same interface.</td></tr>
+    <tr><td>Clerk safety net</td><td>Raw audio and transcript on every order</td><td>The clerk can always play the audio and fix the order by hand</td></tr>
+  </table>
+  <p class="note">The app starts and runs with no keys at all. Speech is the only metered cost, and each order is seconds of audio.</p>
+</section>
+
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">4 · Launch plan</div>
+  <h2>From one city pilot to a distributor-by-distributor rollout</h2>
+  <div class="cols">
+    <div class="card"><h3>First users</h3><ul>
+      <li><b>Weeks 1-4:</b> pilot with 3-5 distributors in Indore, 30-50 of their shops each</li>
+      <li>Distributors' salesmen onboard shops in person; shopkeepers start with a link, then WhatsApp Business</li>
+      <li>Measure clerk minutes saved per order and the wrong-item rate</li>
+      <li>Pricing hypothesis: a flat monthly fee below the cost of one clerk</li>
+    </ul></div>
+    <div class="card"><h3>Growth</h3><ul>
+      <li>Referrals between distributors in the same city and trade association</li>
+      <li>Tally, Marg and Busy sync; repeat-last-order; nickname learning per distributor</li>
+      <li>More languages: Telugu, Kannada, Bengali, Gujarati</li>
+      <li>Adjacent verticals: agri inputs, hardware, electrical</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="slide"><div class="bar"></div>
+  <div class="kicker">What exists today and what is next</div>
+  <h2>A working prototype, built for the finale</h2>
+  <div class="cols">
+    <div class="card"><h3>Built (prototype)</h3><ul>
+      <li>Shop voice chat and a clerk Order Desk</li>
+      <li>Clarify, read-back and voice edits in Hindi, Marathi, Tamil</li>
+      <li>Sarvam speech in and out; Wispr Flow dictation; provider fallback</li>
+      <li>Duplicate-audio detection, CSV invoice export</li>
+      <li>One-command Docker start, no keys needed</li>
+    </ul></div>
+    <div class="card"><h3>Next</h3><ul>
+      <li>WhatsApp Business API and real database, multiple distributors</li>
+      <li>Tally XML sync and phone-OTP login</li>
+      <li>Accuracy test on 30 real shop recordings</li>
+      <li>Risks we watch: noisy-audio accuracy, read-back fatigue, willingness to pay, large players entering</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>Bolo Order</span><span>github.com/mansh7763/bolo-order · bolo-order.vercel.app</span></div>
+</section>
+</body></html>
