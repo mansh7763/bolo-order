@@ -1,0 +1,13 @@
+services:
+  bolo-order:
+    build: .
+    ports:
+      - "3000:3000"
+    # Keys are optional: the app starts without a .env file.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - bolo-data:/data
+volumes:
+  bolo-data:

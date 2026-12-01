@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bolo Order (R0 prototype)
 
-## Getting Started
+Voice-first ordering for distributors, built from `../docs/Bolo-Order-PRD.md`.
+A simulated WhatsApp chat (left) and the Order Desk (right) on one page.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+# or: npm run build && npm start
+npm run test:pipeline   # 45 transcript-level checks from PRD §15.3
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Works with **no API keys**. Use Chrome or Edge.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Live mic:** hold the mic button. The browser's speech recognition (hi-IN / mr-IN / ta-IN) produces the transcript, and the audio is stored for the clerk.
+- **Demo mode:** three buttons (Hindi, Marathi, Tamil) play the PRD §18 scripts end to end with no microphone. These are *simulated clips* (scripted transcripts through the real pipeline), not recorded audio.
+- **Test clips:** noise only, Thums Up with no size, 20 peti, unknown item (Pepsi), and "laal wala" (learning).
+- **Type box:** types a transcript. Useful when the mic or speech recognition is unavailable.
+- Spoken replies use the browser voice. If no Marathi or Tamil voice is installed, a Hindi voice is used, and the text is always shown.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Optional upgrades (env flags)
 
-## Learn More
+| Env var | Effect |
+|---|---|
+| `SARVAM_API_KEY` | Uploaded audio goes to Sarvam Saarika for STT, and replies use Sarvam Bulbul TTS. Falls back to the browser if a call fails. |
 
-To learn more about Next.js, take a look at the following resources:
+## How it works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/text.ts` (transliteration of Devanagari/Tamil, number words, phonetic keys) → `lib/match.ts` (mentions → catalogue match, strict fuzzy) → `lib/dialog.ts` (state machine: clarify, read back, voice edits, confirm, clerk actions) → API routes in `app/api` → `components/Chat.tsx` and `components/Desk.tsx`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The PRD describes an LLM extraction step. In R0 that step is **deterministic code** (no LLM call). That is deliberate: it needs no keys, is fast, and is testable. An LLM can be added behind the same `Mention`/`Candidate` interfaces for noisy real-world speech.
 
-## Deploy on Vercel
+Data lives in `data/db.json` (gitignored); **Reset demo** in the header restores the seed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Not built (P1/P2 in the PRD)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+WhatsApp, login, CSV catalogue/shop import, Tally XML, cancel-whole-order, repeat-last-order, duplicate-item merge announcement, metrics page.
+(Duplicate audio detection E13, the silence timer E8, the resume prompt FR-START-4, out-of-stock marking and language switching are included.)
+
+## Known limits
+
+- Marathi and Tamil reply lines are working drafts and need native-speaker review.
+- Accuracy on real noisy speech is untested: no recorded clips exist yet. The R0 target (≥ 90% on 30 clips) must be measured once clips are recorded.
+- Rates are demo placeholders.
