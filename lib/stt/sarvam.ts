@@ -28,8 +28,8 @@ export async function sarvamTts(text: string, lang: string): Promise<string | nu
     body: JSON.stringify({
       text,
       target_language_code: lang,
-      speaker: process.env.SARVAM_TTS_SPEAKER || "anushka",
-      model: process.env.SARVAM_TTS_MODEL || "bulbul:v2",
+      speaker: process.env.SARVAM_TTS_SPEAKER || "shubh",
+      model: process.env.SARVAM_TTS_MODEL || "bulbul:v3",
     }),
     signal: AbortSignal.timeout(10000),
   });
